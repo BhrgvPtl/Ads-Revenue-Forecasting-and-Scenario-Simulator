@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook original-version='2022.1'>
+  <document-format>twb</document-format>
+  <datasources>
+    <datasource caption='Ads Forecast' formatted-name='ads_forecast'>
+      <connection class='textscan' caption='Forecast Output CSV'>
+        <relation name='Extract' type='textscan'>
+          <columns>
+            <column name='date' datatype='date'/>
+            <column name='ensemble' datatype='real'/>
+            <column name='scenario_revenue' datatype='real'/>
+            <column name='roi_gain' datatype='real'/>
+          </columns>
+        </relation>
+      </connection>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Revenue Forecast'>
+      <table>
+        <view>
+          <marks>
+            <mark type='line'>
+              <encoding>
+                <position field='date'/>
+                <position field='ensemble'/>
+              </encoding>
+            </mark>
+          </marks>
+        </view>
+      </table>
+    </worksheet>
+  </worksheets>
+</workbook>
